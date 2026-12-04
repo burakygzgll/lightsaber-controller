@@ -106360,7 +106360,9 @@ L131.1464 75.7548
 L130.8845 75.7548
 " />
 </g></g>
-<g style="fill:none; stroke:none;">
+<g style="fill:none; 
+stroke:#009600; stroke-width:0.2540; stroke-opacity:1; 
+stroke-linecap:round; stroke-linejoin:round;">
 <path d="M60.9600 49.5300
 L60.9600 38.1000
 " />

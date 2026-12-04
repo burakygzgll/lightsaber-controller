@@ -112,11 +112,11 @@ All high-current power paths and fault conditions were simulated in **LTspice** 
 
 ## Schematic & PCB Design Highlights
 
-- **Full A2 Schematic:** [docs/lightsaber-controller-schematic.pdf](docs/lightsaber-controller-schematic.pdf) · [SVG Preview](docs/images/lightsaber-controller.svg)
+- **Full A2 Schematic:** [docs/lightsaber-controller-schematic.pdf](docs/lightsaber-controller-schematic.pdf) · [Vector SVG](docs/images/lightsaber-controller.svg)
 - **Production Package:** [4-Layer Gerber + Drill ZIP](production/lightsaber-controller_gerbers.zip) · [SMT Pick-and-Place CPL](production/lightsaber-controller_CPL.csv) · [3D STEP Model](docs/lightsaber-controller.step)
 
 <div align="center">
-<img src="docs/images/lightsaber-controller.svg" alt="Rev 2.5 A2 Schematic" width="100%" style="background-color:#ffffff;"/>
+<img src="docs/images/lightsaber-controller-schematic.png" alt="Rev 2.5 A2 Schematic" width="100%"/>
 </div>
 
 ---

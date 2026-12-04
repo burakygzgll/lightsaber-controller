@@ -112,11 +112,11 @@ Tüm yüksek akım yolları ve arıza senaryoları PCB yerleşimi öncesinde **L
 
 ## Şematik ve PCB Tasarım Öne Çıkanları
 
-- **Tam A2 Şematik:** [docs/lightsaber-controller-schematic.pdf](docs/lightsaber-controller-schematic.pdf) · [SVG Önizleme](docs/images/lightsaber-controller.svg)
+- **Tam A2 Şematik:** [docs/lightsaber-controller-schematic.pdf](docs/lightsaber-controller-schematic.pdf) · [Vektörel SVG](docs/images/lightsaber-controller.svg)
 - **Üretim Paketi:** [4 Katmanlı Gerber + Drill ZIP](production/lightsaber-controller_gerbers.zip) · [SMT Pick-and-Place CPL](production/lightsaber-controller_CPL.csv) · [3D STEP Model](docs/lightsaber-controller.step)
 
 <div align="center">
-<img src="docs/images/lightsaber-controller.svg" alt="Rev 2.5 A2 Şematik" width="100%" style="background-color:#ffffff;"/>
+<img src="docs/images/lightsaber-controller-schematic.png" alt="Rev 2.5 A2 Şematik" width="100%"/>
 </div>
 
 ---
