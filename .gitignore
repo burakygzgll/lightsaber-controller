@@ -1,19 +1,39 @@
+# --- OS & Editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# --- Secrets & Environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
 # --- KiCad 9 ---
+*-backups/
 *.kicad_pcb-bak
 *.kicad_sch-bak
 *.kicad_prl
-*-backups/
-~*.lck
-*.lck
-fp-info-cache
-_autosave-*
-*.tmp
 *.bak
 *.bck
+*.lck
+~*.lck
+fp-info-cache
+*-cache.lib
+_autosave-*
+*.tmp
 *.xml
 *.erc
 *.drc
 drc_*.json
+*.dsn
+*.ses
 
 # --- LTspice / SPICE Simulations ---
 *.raw
@@ -21,7 +41,7 @@ drc_*.json
 *.log
 *.fft
 *.net
-!hardware/lightsaber-controller.net
+*.imp
 exp_*
 
 # --- Python ---
@@ -29,10 +49,19 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
 
-# --- OS / Editor ---
-.DS_Store
-Thumbs.db
-desktop.ini
-.vscode/
-.idea/
+# --- Embedded (STM32 / PlatformIO) ---
+.pio/
+Debug/
+Release/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
