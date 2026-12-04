@@ -1,0 +1,68 @@
+* Lightsaber Controller (4x NeoPixel) - Phase 2 Rev2 Verification
+* Fixes Applied:
+*   1) Single TI CSD16325Q5 NexFET (25V 33A Ta / 100A Tc, Vth=0.9-1.4V, Rds(on)=2.1m typ / 2.9m max @ Vgs=3.0V)
+*   2) Low-impedance 14AWG + Keystone 209 harness (25mOhm total) + 2x 100uF VBAT bulk + 47uF 3V3 holdup
+*   3) Dynamic firmware clash current cap at low battery (R_CLASH_EFF adjusted for 3.4V low-batt mode)
+
+.param VBAT_NOM=3.7
+.param VTH_FET=1.1
+.param R_CLASH_VAL=0.36
+
+* --- 21700 Molicel P42A (15mOhm) + Keystone 209 & 14AWG Harness (10mOhm, 60nH) ---
+V_CELL batt_int 0 {VBAT_NOM}
+R_CELL batt_int batt_term 15m
+R_HARN batt_term batt_l 10m
+L_HARN batt_l vbat_board 60n
+
+* --- VBAT Bulk & Ceramic Decoupling on 4L PCB ---
+C_BULK1 vbat_board 0 100u Rser=15m Lser=2n
+C_BULK2 vbat_board 0 100u Rser=15m Lser=2n
+C_CER1  vbat_board 0 10u  Rser=5m  Lser=0.8n
+
+* --- 4x NeoPixel Blade Load (12A Hum -> 20-22A Clash Pulse) ---
+R_SENSE vbat_board blade_pos 1m
+R_HUM   blade_pos blade_neg 0.28
+S_CLASH blade_pos clash_node clash_ctrl 0 SW_IDEAL
+R_CLASH clash_node blade_neg {R_CLASH_VAL}
+V_CLASH clash_ctrl 0 PULSE(0 5 6m 50u 50u 4m 20m)
+
+* --- Single Ultra-Low Rds(on) Blade Low-Side MOSFET (Q1: TI CSD16325Q5) ---
+V_PB1 pb1_gpio 0 PULSE(0 3.3 2m 20n 20n 10m 20m)
+R_PD  pb1_gpio 0 100k
+R_G1  pb1_gpio g1 22
+M1 blade_neg g1 0 0 CSD16325Q5_MOD
+
+* --- Reverse Polarity Protection P-MOSFET (Q5: AO3401A) for Logic + Audio ---
+R_RPP_G rpp_g 0 100k
+M5 vbat_board rpp_g vbat_prot vbat_prot AO3401A_MOD
+C_PROT vbat_prot 0 47u Rser=10m
+
+* --- Audio Amp Active Load on Protected VBAT (TAS2780 ~0.8A) ---
+I_AUDIO vbat_prot 0 PULSE(0.05 0.8 2m 100u 100u 10m 20m)
+
+* --- 3.3V LDO (TLV75733PDBVR, ~120mV dropout @ 200mA) + 47uF Holdup + STM32/IMU/SD ---
+B_LDO v3v3_int 0 V=min(3.3, max(0, V(vbat_prot) - 0.12))
+R_LDO v3v3_int v3v3 40m
+C_3V3 v3v3 0 47u Rser=8m
+I_MCU v3v3 0 0.20
+
+* --- Device Models ---
+* CSD16325Q5 calibrated to TI datasheet: Vth=1.1V typ / 1.4V max, Rds(on)=2.1mOhm typ / 2.9mOhm max @ Vgs=3.0V
+.model CSD16325Q5_MOD VDMOS(Rg=1.2 Vto={VTH_FET} Rd=0.9m Rs=0.4m Rb=1m Kp=320 Cgdmax=450p Cgdmin=60p Cgs=2400p Cjo=900p Is=1e-12)
+.model AO3401A_MOD    VDMOS(pchan Rg=3 Vto=-1.0 Rd=28m Rs=15m Rb=10m Kp=22 Cgdmax=180p Cgdmin=25p Cgs=600p Cjo=200p Is=1e-12)
+.model SW_IDEAL SW(Ron=1m Roff=1Meg Vt=2.5 Vh=0.2)
+
+.tran 0 12m 0 2u startup
+
+* --- Automated Measurements ---
+.meas tran i_sleep      AVG I(R_SENSE) FROM=0.5m TO=1.5m
+.meas tran i_hum_avg    AVG I(R_SENSE) FROM=3m TO=5.5m
+.meas tran i_clash_pk   MAX I(R_SENSE) FROM=6.2m TO=9.8m
+.meas tran vbat_min     MIN V(vbat_board) FROM=6m TO=10m
+.meas tran v3v3_min     MIN V(v3v3) FROM=6m TO=10m
+.meas tran vds_clash    AVG V(blade_neg) FROM=6.5m TO=9.5m
+.meas tran p_q1_clash   AVG (V(blade_neg)*Id(M1)) FROM=6.5m TO=9.5m
+.meas tran p_q1_hum     AVG (V(blade_neg)*Id(M1)) FROM=3m TO=5.5m
+.meas tran rds_eff_mohm PARAM (vds_clash / i_clash_pk) * 1000
+
+.end

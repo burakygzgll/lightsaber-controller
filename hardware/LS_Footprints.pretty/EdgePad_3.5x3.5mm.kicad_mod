@@ -1,0 +1,10 @@
+(footprint "EdgePad_3.5x3.5mm"
+  (version 20241229)
+  (generator "pcbnew")
+  (layer "F.Cu")
+  (descr "Proffieboard-style uniform through-hole edge solder pad 2.2x2.2mm, drill 1.2mm")
+  (attr through_hole)
+  (fp_text reference "REF**" (at 0 -1.90) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))) hide)
+  (fp_text value "EdgePad_3.5x3.5mm" (at 0 1.90) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.1))) hide)
+  (pad "1" thru_hole roundrect (at 0 0) (size 2.20 2.20) (drill 1.20) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.22))
+)

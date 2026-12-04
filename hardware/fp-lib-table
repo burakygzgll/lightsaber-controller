@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "LS_Footprints")(type "KiCad")(uri "${KIPRJMOD}/LS_Footprints.pretty")(options "")(descr "Lightsaber Controller Local Footprints"))
+)

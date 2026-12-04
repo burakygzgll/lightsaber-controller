@@ -1,0 +1,29 @@
+Category,Reference,Qty,Function,MPN,Manufacturer,Package,Supplier_TR,Unit_Price_TRY,Total_Price_TRY,Stock_Status,Notes
+A_PCB_Active,U1,1,Main MCU (100MHz M4F 512K/128K),STM32F411CEU6,STMicroelectronics,48-UFQFPN (7x7),e-komponent.com,598.35,598.35,In Stock (2133),7-10 business days
+A_PCB_Active,U2,1,6-Axis IMU (+-16g / +-4000 dps),LSM6DSV16XTR,STMicroelectronics,LGA-14L (2.5x3),e-komponent.com,438.66,438.66,In Stock (6616),Smooth-swing & clash
+A_PCB_Active,U3,1,I2S Class-D Mono Audio Amp (3.2W @ 4R),MAX98357AETE+T,Analog Devices / Maxim,16-TQFN (3x3),e-komponent / LCSC,195.00,195.00,Listed / Widely Stocked,Proffieboard v3.9 standard (no 1.8V/I2C needed)
+A_PCB_Active,U4,1,1S Li-Ion 1.5A Power-Path Charger,BQ24075RGTR,Texas Instruments,16-VQFN (3x3),e-komponent.com,172.53,172.53,In Stock (1499),SYSOFF + NTC support
+A_PCB_Active,U5,1,3.3V 1A LDO Regulator,TLV75733PDBVR,Texas Instruments,SOT-23-5,e-komponent.com,24.90,24.90,In Stock,Pin-compatible alt: AP2112K-3.3TRG1
+A_PCB_Active,U6,1,3.3V to VBAT Data Level Shifter,SN74LVC1T45DBVR,Texas Instruments,SOT-23-6,e-komponent.com,45.41,45.41,In Stock (76591),+-24mA drives 4x strips
+A_PCB_Active,Q1,1,Ultra-Low Rds(on) Blade Low-Side MOSFET (33A Ta / 100A Tc),CSD16325Q5,Texas Instruments,8-VSON-CLIP (5x6),e-komponent.com,221.47,221.47,In Stock,2.1mOhm @ 3.0V Vgs (LTspice Rev2 verified)
+A_PCB_Active,Q3,1,Optional Aux/Crystal LED MOSFET,AO3400A,Alpha & Omega,SOT-23-3,e-komponent.com,39.67,39.67,In Stock,30V 5.7A logic-level
+A_PCB_Active,"Q4,Q5",2,microSD Power Cutoff & Reverse Polarity P-MOSFET,AO3401A,Alpha & Omega,SOT-23-3L,e-komponent.com,38.10,76.20,In Stock,30V 4A P-MOSFET (Q4: SD_PWR_EN; Q5: logic/audio RPP)
+A_PCB_Active,J1,1,USB-C 2.0 16-Pin Pure-SMT Side-Edge Receptacle,USB4110-GF-A,GCT,Pure-SMT 16-pin,e-komponent.com,90.73,90.73,In Stock,Side-edge in-hilt charging & DFU (zero B.Cu THT legs)
+A_PCB_Active,J2,1,microSD Card Socket,MEM2052-00-195-00-A,GCT,SMD 8+1 pin,e-komponent.com,86.97,86.97,In Stock (4949),WAV font + config.ini
+A_PCB_Active,Y1,1,25MHz +-10ppm 12pF Crystal,Q 25.0-JXS11-12-10/10-FU-LF,Jauch Quartz,4-SMD,e-komponent.com,54.20,54.20,In Stock,USB FS 48MHz PLL
+A_PCB_Active,D1,1,USB 2.0 ESD Protection,USBLC6-2SC6,STMicroelectronics,SOT-23-6,e-komponent.com,39.55,39.55,In Stock,DP/DM/VBUS ESD
+A_PCB_Active,"D2,D3,D4",3,5V TVS Diode (NeoPixel Data + BTN_MAIN/AUX ESD),PESD5V0S1BAF,Nexperia,SOD-323,e-komponent.com,30.03,90.09,In Stock,Data & user-touch button ESD protection
+A_PCB_Active,RT1,1,10k NTC Thermistor (BQ24075 TS),NCP18XH103F03RB,Murata,0603,e-komponent.com,13.18,13.18,In Stock,Battery temp sense
+B_PCB_Passives,C1-C32_R1-R23_LED1-2,1,SMD Passives Set (0402/0603 + 2x 100uF Bulk + 2x LED),Passives-Kit,Various,0402/0603/1206,Ozdisan/Direnc.net,220.00,220.00,Local TR,Includes 2x 100uF 10V VBAT bulk caps
+C_PCB_Fab,PCB1,1,4-Layer PCB 20x58mm 1.6mm 2oz Outer Copper (Unit Share),PCB-4L-20x58,JLCPCB / TR Fab,4-Layer FR4,JLCPCB / Local,350.00,350.00,Custom Fab,5-pcs min order ~1600-1800 TRY
+D_Blade_Power,STRIP1-4,4,WS2812B/SK6812 144 LED/m 1m Strip (IP30 5V),WS2812B-144-1M,Generic,5-8mm or 10mm PCB,Trendyol/Dora Led,1150.00,4600.00,Local TR,Quad-strip 360 deg (~520-576 LED)
+D_Blade_Power,BATT1,1,21700 High-Drain 45A Li-Ion Cell,INR21700-P42A,Molicel,21700,Pilburada/Pilpaketi,420.00,420.00,Local TR,Alt: Molicel P45B / Samsung 40T
+D_Blade_Power,BATT_CON,2,High-Current Battery Leaf Contacts,Keystone-209-eq,Keystone / Generic,Leaf Spring,Ozdisan/Pilmagazasi,60.00,120.00,Local TR,Avoid cheap coil springs (>15A)
+D_Blade_Power,SPK1,1,28mm 4 Ohm 3W Bass Speaker,SPK-28MM-4R-3W,Generic,28mm Round,Voltaj.net/Trendyol,120.00,120.00,Local TR,Pommel acoustic chamber
+D_Blade_Power,TUBE1,1,25mm OD x 2mm Wall (21mm ID) Polycarbonate Tube 1m,PC-25x21-1M,Local Extrusion,25mm OD PC,Reklammalzemesi/HB,300.00,300.00,Local TR,Must be Polycarbonate (not Acrylic)
+D_Blade_Power,DIFF1,1,Thin PE Diffuser Film/Foam + 3D Printed Tip,DIFF-KIT,Local,21mm ID Fit,Local TR,80.00,80.00,Local TR,Thin diffuser for 4-strip clearance
+D_Blade_Power,BLADE_CON,1,High-Current Blade Pogo-Pin PCB / XT30+JST,POGO-NPXL-EQ,Custom 2L PCB,20A Rated,Custom/Local,250.00,250.00,Custom/Local,>=5x parallel VBAT+ and GND pins
+D_Blade_Power,SW_SD,1,2x Momentary Switches + 16/32GB Class 10 microSD,SW-SD-KIT,Various,8-12mm / microSD,Local TR,250.00,250.00,Local TR,Main PA0 + Aux PA2 + WAV storage
+D_Blade_Power,WIRE1,1,14-16 AWG Silicone Power Wire + 26 AWG Signal + Heatshrink,WIRE-SIL-KIT,Various,14-16/26 AWG,Robotistan/Direnc.net,180.00,180.00,Local TR,High-current blade & battery wiring
+E_Mechanical,FIL1,1,PLA+ / PETG Filament (~280g for Hilt + Chassis),PLA-PETG-280G,Local,1.75mm,Local TR,200.00,200.00,Local TR,Hilt + removable chassis + emitter/pommel
+E_Mechanical,HW1,1,2x M4 Set Screws + M2.5/M3 Brass Inserts & Socket Screws,M4-M3-HW-KIT,Local,Metric,Local Hardware,100.00,100.00,Local TR,Blade retention & chassis mount

@@ -1,0 +1,38 @@
+# --- KiCad 9 ---
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_prl
+*-backups/
+~*.lck
+*.lck
+fp-info-cache
+_autosave-*
+*.tmp
+*.bak
+*.bck
+*.xml
+*.erc
+*.drc
+drc_*.json
+
+# --- LTspice / SPICE Simulations ---
+*.raw
+*.op.raw
+*.log
+*.fft
+*.net
+!hardware/lightsaber-controller.net
+exp_*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

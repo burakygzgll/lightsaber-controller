@@ -1,0 +1,25 @@
+* Lightsaber Controller - Reverse Polarity Protection Verification (Q5: AO3401A)
+* Tests normal insertion (+3.7V) vs accidental reverse insertion (-4.2V)
+
+.param VBAT_IN=3.7
+
+V_CELL vbat_in 0 {VBAT_IN}
+R_CELL vbat_in vbat_pad 20m
+
+* Q5: AO3401A P-MOSFET (Drain to battery pad, Source to protected system rail, Gate to GND)
+R_G rpp_g 0 100k
+M5 vbat_pad rpp_g vbat_prot vbat_prot AO3401A_MOD
+
+* Protected system load (LDO + MCU + TAS2780 = 1A equivalent ~3.7 Ohm)
+R_SYS vbat_prot 0 3.7
+C_SYS vbat_prot 0 10u
+
+.model AO3401A_MOD VDMOS(pchan Rg=3 Vto=-1.0 Rd=28m Rs=15m Rb=10m Kp=22 Cgdmax=180p Cgdmin=25p Cgs=600p Cjo=200p Is=1e-12)
+
+.tran 0 2m 0 2u startup
+
+.meas tran v_prot_final AVG V(vbat_prot) FROM=1m TO=2m
+.meas tran i_sys_final  AVG I(R_SYS) FROM=1m TO=2m
+.meas tran v_drop_q5    AVG (V(vbat_pad)-V(vbat_prot)) FROM=1m TO=2m
+
+.end

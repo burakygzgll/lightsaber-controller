@@ -1,0 +1,67 @@
+* Lightsaber Controller (4x NeoPixel) - Phase 2 Power & Parallel MOSFET Transient Sim
+* Validates: 2x SIR472ADP-T1-GE3 parallel, Molicel P42A 21700 sag, 2x 100uF bulk, Q5 AO3401A RPP, TLV75733 3.3V LDO
+
+.param VBAT_NOM=3.7
+.param VTH_FET=1.7
+
+* --- 21700 Molicel P42A Cell + Keystone 209 Contacts + 14 AWG Harness ---
+V_CELL batt_int 0 {VBAT_NOM}
+R_CELL batt_int batt_term 15m
+R_HARN batt_term batt_l 15m
+L_HARN batt_l vbat_board 80n
+
+* --- VBAT Bulk & Ceramic Decoupling on 4L PCB ---
+C_BULK1 vbat_board 0 100u Rser=20m Lser=2n
+C_BULK2 vbat_board 0 100u Rser=20m Lser=2n
+C_CER1  vbat_board 0 10u  Rser=5m  Lser=0.8n
+
+* --- 4x NeoPixel Blade Load (12A Hum -> 22A Clash Pulse) ---
+* Sense resistor (1 mOhm) for clean current measurement
+R_SENSE vbat_board blade_pos 1m
+R_HUM   blade_pos blade_neg 0.28
+S_CLASH blade_pos clash_node clash_ctrl 0 SW_IDEAL
+R_CLASH clash_node blade_neg 0.36
+V_CLASH clash_ctrl 0 PULSE(0 5 6m 50u 50u 4m 20m)
+
+* --- Parallel Low-Side Blade MOSFETs (Q1 // Q2: 2x SIR472ADP-T1-GE3) ---
+V_PB1 pb1_gpio 0 PULSE(0 3.3 2m 20n 20n 10m 20m)
+R_PD  pb1_gpio 0 100k
+R_G1  pb1_gpio g1 22
+R_G2  pb1_gpio g2 22
+M1 blade_neg g1 0 0 SIR472ADP_MOD
+M2 blade_neg g2 0 0 SIR472ADP_MOD
+
+* --- Reverse Polarity Protection P-MOSFET (Q5: AO3401A) for Logic + Audio ---
+* Source = vbat_prot, Drain = vbat_board, Gate = GND (via 100k)
+R_RPP_G rpp_g 0 100k
+M5 vbat_board rpp_g vbat_prot vbat_prot AO3401A_MOD
+C_PROT vbat_prot 0 10u Rser=5m
+
+* --- Audio Amp Peak Load on Protected VBAT (TAS2780 ~0.8A active) ---
+I_AUDIO vbat_prot 0 PULSE(0.05 0.8 2m 100u 100u 10m 20m)
+
+* --- 3.3V LDO (TLV75733PDBVR, ~120mV dropout @ 200mA) + STM32/IMU/SD Load ---
+B_LDO v3v3_int 0 V=min(3.3, max(0, V(vbat_prot) - 0.12))
+R_LDO v3v3_int v3v3 50m
+C_3V3 v3v3 0 10u Rser=10m
+I_MCU v3v3 0 0.20
+
+* --- Device Models ---
+.model SIR472ADP_MOD VDMOS(Rg=1.5 Vto={VTH_FET} Rd=4.5m Rs=2.0m Rb=2m Kp=42 Cgdmax=280p Cgdmin=35p Cgs=1000p Cjo=450p Is=1e-12)
+.model AO3401A_MOD   VDMOS(pchan Rg=3 Vto=-1.0 Rd=28m Rs=15m Rb=10m Kp=22 Cgdmax=180p Cgdmin=25p Cgs=600p Cjo=200p Is=1e-12)
+.model SW_IDEAL SW(Ron=1m Roff=1Meg Vt=2.5 Vh=0.2)
+
+.tran 0 12m 0 2u startup
+
+* --- Automated Measurements ---
+.meas tran i_sleep      AVG I(R_SENSE) FROM=0.5m TO=1.5m
+.meas tran i_hum_avg    AVG I(R_SENSE) FROM=3m TO=5.5m
+.meas tran i_clash_pk   MAX I(R_SENSE) FROM=6.2m TO=9.8m
+.meas tran vbat_min     MIN V(vbat_board) FROM=6m TO=10m
+.meas tran v3v3_min     MIN V(v3v3) FROM=6m TO=10m
+.meas tran vds_clash    AVG V(blade_neg) FROM=6.5m TO=9.5m
+.meas tran p_q1_clash   AVG (V(blade_neg)*Id(M1)) FROM=6.5m TO=9.5m
+.meas tran p_q1_hum     AVG (V(blade_neg)*Id(M1)) FROM=3m TO=5.5m
+.meas tran vdrop_q5     AVG (V(vbat_board)-V(vbat_prot)) FROM=6.5m TO=9.5m
+
+.end
