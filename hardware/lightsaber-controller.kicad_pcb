@@ -11538,7 +11538,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "a81b2df9-156c-4823-bceb-ce3b32dfd4af")
-		(at 7.2 37.6)
+		(at 7.2 37.6 180)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
 		(tags "LED")
 		(property "Reference" "LED1"
@@ -11726,7 +11726,7 @@
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 1 "/+3V3")
+			(net 36 "Net-(LED1-K)")
 			(uuid "a8abd2ff-fb28-4a14-a78f-141cb1296603")
 		)
 		(pad "2" smd roundrect
@@ -11734,7 +11734,7 @@
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 36 "Net-(LED1-K)")
+			(net 1 "/+3V3")
 			(uuid "ca3e2387-2a28-4028-8a3e-15efd2250161")
 		)
 		(embedded_fonts no)
@@ -13207,7 +13207,7 @@
 	(footprint "LED_SMD:LED_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "e9d6c512-410f-4fe6-a91a-252196844a54")
-		(at 12.4 3.6)
+		(at 12.4 3.6 180)
 		(descr "LED SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf), generated with kicad-footprint-generator")
 		(tags "LED")
 		(property "Reference" "LED2"
@@ -13395,7 +13395,7 @@
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 7 "/VBUS")
+			(net 37 "Net-(LED2-K)")
 			(uuid "f4a1c370-f78b-4365-b92f-3cfcf4d6d8cd")
 		)
 		(pad "2" smd roundrect
@@ -13403,7 +13403,7 @@
 			(size 0.875 0.95)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 37 "Net-(LED2-K)")
+			(net 7 "/VBUS")
 			(uuid "267d6df2-6bda-4f33-bf2f-7d5e6d514953")
 		)
 		(embedded_fonts no)
